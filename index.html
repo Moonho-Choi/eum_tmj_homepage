@@ -115,35 +115,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" />
   <link rel="stylesheet" href="css/style.css?v=20261116" />
   <style>
-    /* 메인: 움직이는 도해 · 증상 카드 · 치료 입구 */
-    .jaw-duo-main { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; max-width: 1020px; margin: 0 auto; }
-    .jaw-sub { font-size: 1.1rem; font-weight: 800; text-align: center; margin-bottom: 12px; }
-    .jaw-viewer { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; }
-    .jaw-stage { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; transform-origin: 0 0; }
-    .jaw-stage img { position: absolute; }
-    .jm-flash { position: absolute; z-index: 5; width: 220px; height: 220px; border: 10px solid #c2572b; border-radius: 50%; opacity: 0; }
-    .jm-label { position: absolute; z-index: 5; font-weight: 900; font-size: 72px; color: #c2572b; background: rgba(255,255,255,0.92); border: 4px solid #c2572b; border-radius: 20px; padding: 10px 28px; opacity: 0; transform: rotate(-6deg); }
-    .jm-legend { position: absolute; z-index: 5; left: 24px; top: 20px; font-size: 30px; font-weight: 700; color: #c2572b; background: rgba(255,255,255,0.85); border-radius: 12px; padding: 8px 16px; }
-    .jaw-bar { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
-    .jaw-bar button { font: inherit; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; color: var(--text-light); }
-    .jaw-bar button.on { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
-    .jaw-bar input[type=range] { flex: 1; min-width: 120px; accent-color: var(--primary); }
-    .jaw-cap { margin-top: 8px; min-height: 26px; font-size: 0.92rem; }
-    .jaw-cap b { color: var(--primary-dark); }
-    .jaw-note { text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 16px; }
-    .jaw-note a { color: var(--primary); font-weight: 700; }
+    /* 메인: 치료 전후 */
     .card-badge { position: absolute; z-index: 2; top: 10px; right: 10px; background: var(--primary); color: #fff; font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
     .ba-compact { max-width: 680px; margin: 0 auto; }
-    .asym-wrap { max-width: 440px; margin: 0 auto 34px; }
-    .asym-viewer { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; }
-    .asym-stage { position: absolute; left: 0; top: 0; width: 764px; height: 764px; transform-origin: 0 0; }
-    .asym-stage img { position: absolute; left: 0; top: 0; width: 764px; transition: opacity 0.4s; }
-    .asym-stage .ag { position: absolute; opacity: 0; transition: opacity 0.3s, background 0.4s; }
-    .asym-sub { text-align: center; font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); margin: 0 0 14px; }
     #cases .section-title h2 { font-size: 1.5rem; }
-    @media (max-width: 860px) {
-      .jaw-duo-main { grid-template-columns: 1fr; gap: 40px; }
-    }
     /* ===== 턱관절 연관 증상: 증상 지도 ===== */
     .symmap { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 40px; align-items: center; }
     .symmap-figure { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #fff; }
@@ -242,6 +217,53 @@
       .hero-v2 .symrow { font-size: 0.93rem; padding: 8px 0; gap: 9px; }
       .hero-v2 .symmap-figure { position: absolute; right: -25vw; bottom: -56px; width: 82vw; max-width: none; margin: 0; }
     }
+    /* ===== 진료 과목 (2026-12-26) : 휴대폰 기준, 넓은 화면은 아래 min-width에서 조정 ===== */
+    #clinics .section-title, #cases .section-title { margin-bottom: 28px; }
+    #clinics .section-title p, #cases .section-title p { text-wrap: balance; }
+    .clinic-main, .clinic-sub { list-style: none; display: grid; }
+    .clinic-main { gap: 12px; margin-bottom: 24px; }
+    .clinic-main a { display: grid; grid-template-columns: 42% 1fr; align-items: center; min-height: 124px;
+      background: var(--primary-light); border-radius: var(--radius); overflow: hidden; transition: background 0.2s; }
+    .clinic-main .ph { align-self: stretch; position: relative; }
+    .clinic-main .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .clinic-main .tx { padding: 14px 14px 14px 16px; }
+    .clinic-main h3 { font-size: 1.2rem; font-weight: 800; line-height: 1.35; color: var(--primary-dark); }
+    .clinic-main p { margin-top: 5px; font-size: 0.88rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
+    .clinic-main .sep { display: none; }
+    @media (min-width: 1100px) { .clinic-main .sep { display: inline; } .clinic-main .mbr { display: none; } }
+    .clinic-sub { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+    .clinic-sub a { display: block; }
+    .clinic-sub .ph { display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--bg-soft); }
+    .clinic-sub .ph img { width: 100%; height: 100%; object-fit: cover; }
+    .clinic-sub h3 { margin-top: 8px; font-size: 0.98rem; font-weight: 700; line-height: 1.4; color: var(--text); }
+    .clinic-sub p { margin-top: 1px; font-size: 0.8rem; line-height: 1.45; color: var(--text-light); }
+    .clinic-main a:focus-visible, .clinic-sub a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (hover: hover) {
+      .clinic-main a:hover { background: #d9eaf0; }
+      .clinic-sub a:hover h3 { color: var(--primary); }
+    }
+    @media (max-width: 639px) {
+      #clinics { padding: 46px 0; }
+      #clinics .section-title { margin-bottom: 22px; }
+    }
+    @media (min-width: 640px) {
+      .clinic-sub { grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
+    }
+    @media (min-width: 900px) {
+      #clinics .section-title, #cases .section-title { margin-bottom: 40px; }
+      .clinic-main { grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+      .clinic-main a { grid-template-columns: 46% 1fr; min-height: 220px; }
+      .clinic-main .tx { padding: 24px; }
+      .clinic-main h3 { font-size: 1.5rem; }
+      .clinic-main p { margin-top: 10px; font-size: 0.98rem; line-height: 1.6; }
+      .clinic-sub { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+      .clinic-sub h3 { margin-top: 12px; }
+    }
+    /* ===== 엑스레이 전후: 빛줄 훑기 → 전환 (2026-12-27) ===== */
+    .ba-scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; z-index: 3; pointer-events: none; visibility: hidden;
+      background: linear-gradient(180deg, rgba(150, 245, 230, 0) 0%, rgba(150, 245, 230, 0.3) 44%, rgba(240, 255, 252, 0.95) 50%, rgba(150, 245, 230, 0.3) 56%, rgba(150, 245, 230, 0) 100%); }
+    .ba-handle, .ba-label { transition: opacity 0.3s; }
+    .ba-handle.off, .ba-label.off { opacity: 0; }
   </style>
 </head>
 <body>
@@ -271,51 +293,18 @@
     <div class="container">
       <span class="eyebrow">관악구 · 턱관절 집중 클리닉</span>
       <h1>턱의 편안함에서 시작되는<br />건강한 미소</h1>
-      <p>턱관절 · 교합 · 통증을 함께 살피는 진료.<br />
-        치아만 보지 않고, 턱관절과 신경까지 확인합니다.</p>
-    </div>
-  </section>
-
-  <!-- ===== 병원 소개 ===== -->
-  <section class="section" id="about">
-    <div class="container about-grid">
-      <div class="about-visual">
-        <img src="images/doctor.jpg" alt="이음턱편한치과 진료 모습" onerror="this.remove()" />
-      </div>
-      <div>
-        <h2>턱관절의 균형이,<br />삶의 균형을 만듭니다</h2>
-        <p>턱에서 소리가 나거나, 입이 잘 벌어지지 않거나, 아침마다 턱이 뻐근하신가요?
-          턱관절 장애는 정확한 원인 진단이 치료의 시작입니다.</p>
-        <p>이음턱편한치과는 치아만 보지 않고 턱관절과 교합, 통증까지 함께 살피며,
-          과잉진료 없이 꼭 필요한 치료만 정직하게 안내해 드립니다.</p>
-        <ul class="about-points">
-          <li>정밀 진단 — 3D-CT 및 정밀검사를 통한 턱관절 상태 평가</li>
-          <li>비수술적 치료 우선 — 물리치료, 교합교정, 스플린트 등 맞춤 치료</li>
-          <li>개인 맞춤 치료 — 증상과 생활습관을 고려한 1:1 치료 계획</li>
-          <li>충분한 설명과 상담 중심의 진료</li>
-        </ul>
-        <p style="margin-top:22px;"><a href="doctor.html" class="btn btn-primary btn-3d">대표원장 소개 보기</a></p>
-        <div class="affil-row">
-          <a class="meaw-lockup" href="https://tmjbody.com" target="_blank" rel="noopener" aria-label="MEAW 턱관절 연구회 홈페이지 (새 창)"><img src="images/meaw-mark.png" alt="" /><b><i>M</i>EA<i class="w">W</i></b><span>턱관절 연구회</span></a>
-          <a class="meaw-lockup kmeaw-lockup" href="http://meaw.com" target="_blank" rel="noopener" aria-label="한국 MEAW 교정연구회 홈페이지 (새 창)"><img src="images/kmeaw-emblem.png" alt="" /><span class="kmeaw-name"><small>사단법인</small><b>한국 MEAW 교정연구회</b></span></a>
-        </div>
-      </div>
+      <p>턱관절 · 교합 · 통증을 함께 살피는 진료.</p>
     </div>
   </section>
 
   <!-- ===== 치료 전후 사례 (사진이 없으면 자동으로 숨겨집니다) ===== -->
-  <section class="section" id="cases">
+  <section class="section soft" id="cases">
     <div class="container">
       <div class="section-title">
         <span class="label">Facial Asymmetry</span>
-        <h2>안면비대칭 — 틀어짐과 치료 전후</h2>
+        <h2>안면비대칭 치료 전후</h2>
+        <p>실제 치료 사례의 정면 엑스레이입니다. 손잡이를 좌우로 움직여 보세요.</p>
       </div>
-      <div class="asym-wrap">
-        <div class="asym-viewer" id="asymView" aria-label="안면비대칭 검사선 도해"></div>
-        <div class="jaw-bar"><button type="button" id="asymPlay" class="on">정지</button><input type="range" id="asymSlider" min="0" max="1000" value="0" aria-label="단계 조절" /></div>
-        <p class="jaw-cap" id="asymCap"></p>
-      </div>
-      <h3 class="asym-sub">실제 치료 전후 — 비대칭 개선 사례</h3>
       <div class="ba-compact"><div class="ba-slider" id="baSlider">
         <img class="ba-after" src="images/case-after.jpg" alt="치료 후" />
         <div class="ba-before-wrap" id="baBeforeWrap">
@@ -332,8 +321,65 @@
     </div>
   </section>
 
+  <!-- ===== 병원 소개 ===== -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <img src="images/doctor.jpg" alt="이음턱편한치과 진료 모습" onerror="this.remove()" />
+      </div>
+      <div>
+        <h2>턱관절의 균형이,<br />삶의 균형을 만듭니다</h2>
+        <p>턱에서 소리가 나거나, 입이 잘 벌어지지 않거나, 아침마다 턱이 뻐근하신가요?
+          턱관절 장애는 정확한 원인 진단이 치료의 시작입니다.</p>
+        <p>이음턱편한치과는 치아만 보지 않고 턱관절과 교합, 통증까지 함께 살피며,
+          과잉진료 없이 꼭 필요한 치료만 정직하게 안내해 드립니다.</p>
+        <p style="margin-top:22px;"><a href="doctor.html" class="btn btn-primary btn-3d">대표원장 소개 보기</a></p>
+        <div class="affil-row">
+          <a class="meaw-lockup" href="https://tmjbody.com" target="_blank" rel="noopener" aria-label="MEAW 턱관절 연구회 홈페이지 (새 창)"><img src="images/meaw-mark.png" alt="" /><b><i>M</i>EA<i class="w">W</i></b><span>턱관절 연구회</span></a>
+          <a class="meaw-lockup kmeaw-lockup" href="http://meaw.com" target="_blank" rel="noopener" aria-label="한국 MEAW 교정연구회 홈페이지 (새 창)"><img src="images/kmeaw-emblem.png" alt="" /><span class="kmeaw-name"><small>사단법인</small><b>한국 MEAW 교정연구회</b></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- ===== 턱관절 연관 증상: 증상 지도 (2026-11-18 병원 소개 아래로 이동) ===== -->
+  <!-- ===== 진료 철학 (네이비 밴드) ===== -->
+  <section class="navy-band">
+    <div class="container">
+      <span class="gold-eyebrow">정확한 진단, 바른 치료</span>
+      <h2>턱관절 중심 진료</h2>
+      <div class="band-tags">
+        <span>턱관절 장애</span><span>교합 이상</span><span>통증 치료</span>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4c-1.2 0-2 .9-2 2.2C3 13.5 8 20 14.5 20c3.6 0 6.5-2.4 6.5-5.5 0-2-1.6-3.5-3.6-3.5-1.4 0-2.7.8-4.4.8C9.5 11.8 7 9.3 7 5.8 7 4.7 6.1 4 5 4z"/><circle cx="17.4" cy="14.5" r="1.1"/></svg></div>
+          <h4>정밀 진단</h4>
+          <p>3D-CT 및 정밀검사를 통한<br />턱관절 상태 평가</p>
+        </div>
+        <div class="pillar">
+          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h4>비수술적 치료 우선</h4>
+          <p>환자 상태에 따라 비수술적 치료를<br />우선적으로 고려합니다</p>
+        </div>
+        <div class="pillar">
+          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+          <h4>개인 맞춤 치료</h4>
+          <p>증상과 생활습관을 고려한<br />1:1 맞춤 치료 계획</p>
+        </div>
+      </div>
+      <div class="band-quote">
+        <strong>턱관절의 균형이, 삶의 균형을 만듭니다.</strong>
+        <span>세심한 진료로 편안한 일상 회복을 돕겠습니다.</span>
+      </div>
+      <div class="band-strip">
+        <span class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4c-1.2 0-2 .9-2 2.2C3 13.5 8 20 14.5 20c3.6 0 6.5-2.4 6.5-5.5 0-2-1.6-3.5-3.6-3.5-1.4 0-2.7.8-4.4.8C9.5 11.8 7 9.3 7 5.8 7 4.7 6.1 4 5 4z"/></svg> 턱관절 중심 진료</span>
+        <span class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> 1:1 맞춤 치료 계획</span>
+        <span class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.5 5.5 0 0 1 12 6.3 5.5 5.5 0 0 1 21.3 12c-2.3 4.4-9.3 9-9.3 9z"/></svg> 비수술적 통증 치료</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 턱관절 연관 증상: 증상 지도 ===== -->
   <section class="section hero-v2" id="symptoms">
     <div class="container">
       <div class="symmap hv2">
@@ -430,6 +476,88 @@
     })();
   </script>
 
+  <!-- ===== 턱관절 자가진단 배너 ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="banner-cta">
+        <img src="images/character.png" alt="이음턱편한치과 캐릭터" style="width:100px;margin:0 auto 14px;display:block;" onerror="this.remove()" />
+        <h2>혹시 나도 턱관절 장애일까?</h2>
+        <p>22개 질문에 답하면 2분 안에 내 턱관절 상태 단계를 확인할 수 있습니다.</p>
+        <a href="check.html" class="btn">턱관절 자가진단 하러 가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 진료 과목 ===== -->
+  <section class="section soft" id="clinics">
+    <div class="container">
+      <div class="section-title">
+        <span class="label">Services</span>
+        <h2>진료 과목</h2>
+        <p>턱관절 치료를 중심으로, 구강&nbsp;건강 전반을 함께 살핍니다.</p>
+      </div>
+      <ul class="clinic-main">
+        <li><a href="tmj.html">
+          <span class="ph"><img src="images/cards/sv-tmj.jpg" alt="물리치료 레이저 장비" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>턱관절 클리닉</h3>
+            <p>턱&nbsp;소리 ·&nbsp;통증<span class="sep"> · </span><br class="mbr" />입&nbsp;벌리기&nbsp;어려움</p>
+          </div>
+        </a></li>
+        <li><a href="learn/morning.html">
+          <span class="ph"><img src="images/cards/sv-bruxism.jpg" alt="교합안정장치(스플린트)" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>이갈이</h3>
+            <p>수면&nbsp;이갈이 ·&nbsp;낮&nbsp;이악물기<span class="sep"> · </span><br class="mbr" />맞춤&nbsp;장치</p>
+          </div>
+        </a></li>
+      </ul>
+      <ul class="clinic-sub">
+        <li><a href="about.html#services">
+          <span class="ph"><img src="images/cards/sv-ortho.jpg" alt="치아교정" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>치아교정</h3>
+            <p>교합 균형을 살피는 교정</p>
+          </div>
+        </a></li>
+        <li><a href="about.html#services">
+          <span class="ph"><img src="images/cards/sv-implant.jpg" alt="임플란트" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>임플란트</h3>
+            <p>교합을 고려한 식립</p>
+          </div>
+        </a></li>
+        <li><a href="about.html#services">
+          <span class="ph"><img src="images/cards/gv-cavity.jpg" alt="충치 치료" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>충치 치료</h3>
+            <p>자연치아 보존 우선</p>
+          </div>
+        </a></li>
+        <li><a href="about.html#services">
+          <span class="ph"><img src="images/cards/gv-endo.jpg" alt="신경치료" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>신경치료</h3>
+            <p>치아를 살리는 치료</p>
+          </div>
+        </a></li>
+        <li><a href="about.html#services">
+          <span class="ph"><img src="images/cards/gv-scaling.jpg" alt="잇몸 치료 · 스케일링" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>잇몸 치료 · 스케일링</h3>
+            <p>치석 제거 · 잇몸 염증 치료</p>
+          </div>
+        </a></li>
+        <li><a href="about.html#services">
+          <span class="ph"><img src="images/cards/gv-wisdom.jpg" alt="사랑니 발치" width="800" height="534" loading="lazy" /></span>
+          <div class="tx">
+            <h3>사랑니 발치</h3>
+            <p>3D-CT 확인 후 발치</p>
+          </div>
+        </a></li>
+      </ul>
+    </div>
+  </section>
 
   <!-- ===== 진료 특징 (사진+텍스트 교차) ===== -->
   <section class="section" id="why">
@@ -473,55 +601,6 @@
           <p>충분한 상담을 통해 환자 개개인에게 맞는 치료 계획을 세우고,
             검사 결과를 충분히 설명드린 후 치료 방향을 함께 결정합니다.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 진료 철학 (네이비 밴드) ===== -->
-  <section class="navy-band">
-    <div class="container">
-      <span class="gold-eyebrow">정확한 진단, 바른 치료</span>
-      <h2>턱관절 중심 진료</h2>
-      <div class="band-tags">
-        <span>턱관절 장애</span><span>교합 이상</span><span>통증 치료</span>
-      </div>
-      <div class="pillars">
-        <div class="pillar">
-          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4c-1.2 0-2 .9-2 2.2C3 13.5 8 20 14.5 20c3.6 0 6.5-2.4 6.5-5.5 0-2-1.6-3.5-3.6-3.5-1.4 0-2.7.8-4.4.8C9.5 11.8 7 9.3 7 5.8 7 4.7 6.1 4 5 4z"/><circle cx="17.4" cy="14.5" r="1.1"/></svg></div>
-          <h4>정밀 진단</h4>
-          <p>3D-CT 및 정밀검사를 통한<br />턱관절 상태 평가</p>
-        </div>
-        <div class="pillar">
-          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-          <h4>비수술적 치료 우선</h4>
-          <p>환자 상태에 따라 비수술적 치료를<br />우선적으로 고려합니다</p>
-        </div>
-        <div class="pillar">
-          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
-          <h4>개인 맞춤 치료</h4>
-          <p>증상과 생활습관을 고려한<br />1:1 맞춤 치료 계획</p>
-        </div>
-      </div>
-      <div class="band-quote">
-        <strong>턱관절의 균형이, 삶의 균형을 만듭니다.</strong>
-        <span>세심한 진료로 편안한 일상 회복을 돕겠습니다.</span>
-      </div>
-      <div class="band-strip">
-        <span class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4c-1.2 0-2 .9-2 2.2C3 13.5 8 20 14.5 20c3.6 0 6.5-2.4 6.5-5.5 0-2-1.6-3.5-3.6-3.5-1.4 0-2.7.8-4.4.8C9.5 11.8 7 9.3 7 5.8 7 4.7 6.1 4 5 4z"/></svg> 턱관절 중심 진료</span>
-        <span class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> 1:1 맞춤 치료 계획</span>
-        <span class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.5 5.5 0 0 1 12 6.3 5.5 5.5 0 0 1 21.3 12c-2.3 4.4-9.3 9-9.3 9z"/></svg> 비수술적 통증 치료</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 턱관절 자가진단 배너 ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="banner-cta">
-        <img src="images/character.png" alt="이음턱편한치과 캐릭터" style="width:100px;margin:0 auto 14px;display:block;" onerror="this.remove()" />
-        <h2>혹시 나도 턱관절 장애일까?</h2>
-        <p>22개 질문에 답하면 2분 안에 내 턱관절 상태 단계를 확인할 수 있습니다.</p>
-        <a href="check.html" class="btn">턱관절 자가진단 하러 가기</a>
       </div>
     </div>
   </section>
@@ -626,15 +705,13 @@
   <!-- 모바일 하단 고정 상담바 -->
   <div class="quickbar"><a href="tel:02-6745-2754"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 5.2 11.8 19.8 19.8 0 0 1 2.1 3.2 2 2 0 0 1 4.1 1h2a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7.2 8.8a16 16 0 0 0 8 8l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> 전화 상담 예약 02-6745-2754</a></div>
 
-  <script>window.JAW_ASSET_BASE = "learn/";</script>
-  <script src="learn/jaw-motion.js?v=6"></script>
-  <script>
-    initAsymViewer({ viewer: "asymView", play: "asymPlay", slider: "asymSlider", cap: "asymCap" });
-  </script>
   <script src="js/main.js?v=20261116" defer></script>
   <!-- 치료 전후 슬라이더 동작 -->
   <script>
   (function () {
+    var END_POS = 12;               // 재생이 끝났을 때 손잡이 자리(%)
+    var SCAN = 1400, HOLD = 500, SWIPE = 1800; // 단계별 시간(1000 = 1초)
+
     var section = document.getElementById('cases');
     var slider = document.getElementById('baSlider');
     if (!section || !slider) return;
@@ -642,8 +719,92 @@
     var afterImg = slider.querySelector('.ba-after');
     var wrap = document.getElementById('baBeforeWrap');
     var handle = document.getElementById('baHandle');
+    var labelBefore = slider.querySelector('.ba-label.before');
+    var labelAfter = slider.querySelector('.ba-label.after');
 
-    // 두 사진이 모두 있으면 섹션을 표시
+    var scan, pos = 100;
+    function render() {
+      wrap.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
+      handle.style.left = pos + '%';
+      handle.classList.toggle('off', pos > 99);
+      // 이름표가 반대쪽 사진 위에 놓이면 숨긴다
+      var x = slider.clientWidth * pos / 100;
+      labelBefore.classList.toggle('off', x < labelBefore.offsetLeft + labelBefore.offsetWidth / 2);
+      labelAfter.classList.toggle('off', x > labelAfter.offsetLeft + labelAfter.offsetWidth / 2);
+    }
+    function setFromEvent(e) {
+      var rect = slider.getBoundingClientRect();
+      pos = Math.max(3, Math.min(97, (e.clientX - rect.left) / rect.width * 100));
+      render();
+    }
+    function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+    function clamp(k) { return Math.max(0, Math.min(1, k)); }
+
+    function init() {
+      scan = document.createElement('div');
+      scan.className = 'ba-scan';
+      slider.appendChild(scan);
+
+      var taken = false; // 사용자가 만졌거나 재생이 끝남
+      function takeOver() {
+        if (taken) return;
+        taken = true;
+        scan.style.visibility = 'hidden';
+      }
+
+      // ----- 끌기 -----
+      var dragging = false, wait = null;
+      slider.addEventListener('pointerdown', function (e) {
+        // 손가락이 사진 위를 지나며 화면을 위아래로 넘기는 경우와 구분: 손잡이가 아니면 옆으로 움직일 때부터 끌기
+        if (e.pointerType === 'touch' && e.target !== handle) { wait = { x: e.clientX, y: e.clientY }; return; }
+        dragging = true; takeOver(); setFromEvent(e);
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (wait && Math.abs(e.clientX - wait.x) > 4 && Math.abs(e.clientX - wait.x) > Math.abs(e.clientY - wait.y)) {
+          wait = null; dragging = true; takeOver();
+        }
+        if (dragging) setFromEvent(e);
+      });
+      window.addEventListener('pointerup', function (e) {
+        if (wait) { wait = null; takeOver(); setFromEvent(e); } // 톡 누르면 그 자리로
+        dragging = false;
+      });
+      window.addEventListener('pointercancel', function () { wait = null; dragging = false; });
+      window.addEventListener('resize', render);
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { taken = true; pos = END_POS; render(); return; }
+      render();
+
+      // ----- 화면에 60%쯤 들어오면 한 번만 재생 (낮은 화면에서는 화면의 60%를 채우면) -----
+      var steps = []; for (var i = 0; i <= 20; i++) steps.push(i / 20);
+      var observer = new IntersectionObserver(function (entries) {
+        var en = entries[entries.length - 1];
+        if (en.intersectionRatio < 0.6 && en.intersectionRect.height < window.innerHeight * 0.6) return;
+        observer.disconnect();
+        setTimeout(play, 350); // 구역이 떠오르는 효과가 가라앉은 뒤 시작
+      }, { threshold: steps });
+      observer.observe(slider);
+
+      function play() {
+        var t = 0, last = null;
+        function step(now) {
+          if (taken) return;
+          if (last !== null) t += Math.min(now - last, 60); // 화면이 잠깐 멈춰도 건너뛰지 않게
+          last = now;
+          var s = t / SCAN;
+          scan.style.visibility = s < 1 ? 'visible' : 'hidden';
+          scan.style.transform = 'translateY(' + (-100 + s * 433.4) + '%)'; // 빛줄 높이 30% 기준: 위 바깥 → 아래 바깥
+          var w = clamp((t - SCAN - HOLD) / SWIPE);
+          pos = 100 + (END_POS - 100) * ease(w);
+          render();
+          if (w >= 1) { taken = true; return; }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
+
+    // 두 사진이 모두 있으면 시작, 없으면 구역을 숨김
     function ready(img, cb) {
       if (img.complete) { cb(img.naturalWidth > 0); }
       else { img.onload = function () { cb(true); }; img.onerror = function () { cb(false); }; }
@@ -653,45 +814,6 @@
         if (ok1 && ok2) { init(); } else { section.hidden = true; }
       });
     });
-
-    var pos = 50, userTouched = false;
-    function render() {
-      wrap.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
-      handle.style.left = pos + '%';
-    }
-    function setFromEvent(e) {
-      var rect = slider.getBoundingClientRect();
-      var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-      pos = Math.max(3, Math.min(97, x / rect.width * 100));
-      render();
-    }
-    function init() {
-      render();
-      var dragging = false;
-      slider.addEventListener('pointerdown', function (e) { dragging = true; userTouched = true; setFromEvent(e); });
-      window.addEventListener('pointermove', function (e) { if (dragging) setFromEvent(e); });
-      window.addEventListener('pointerup', function () { dragging = false; });
-
-      // 처음 화면에 나타나면 자동으로 좌우로 한 번 움직여 변화를 보여줌
-      var observer = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { observer.disconnect(); animate(); }
-      }, { threshold: 0.5 });
-      observer.observe(slider);
-
-      function animate() {
-        var start = null;
-        function step(t) {
-          if (userTouched) return; // 사용자가 만지면 자동 동작 중단
-          if (!start) start = t;
-          // 오른쪽(치료 후)에서 왼쪽(치료 전)으로, 계속 왕복
-          var angle = (t - start) / 2400 * Math.PI;
-          pos = 50 + Math.cos(angle) * 38;
-          render();
-          requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-    }
   })();
   </script>
 
