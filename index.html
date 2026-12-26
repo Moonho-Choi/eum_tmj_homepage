@@ -226,6 +226,7 @@
       background: var(--primary-light); border-radius: var(--radius); overflow: hidden; transition: background 0.2s; }
     .clinic-main .ph { align-self: stretch; position: relative; }
     .clinic-main .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .clinic-main .ph img[src*="sv-ortho"] { object-position: 92% 50%; } /* 교정 모형이 오른쪽에 있어 잘리지 않게 */
     .clinic-main .tx { padding: 14px 14px 14px 16px; }
     .clinic-main h3 { font-size: 1.2rem; font-weight: 800; line-height: 1.35; color: var(--primary-dark); }
     .clinic-main p { margin-top: 5px; font-size: 0.88rem; line-height: 1.5; color: var(--text); text-wrap: balance; }
@@ -247,7 +248,7 @@
       #clinics .section-title { margin-bottom: 22px; }
     }
     @media (min-width: 640px) {
-      .clinic-sub { grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
+      .clinic-sub { grid-template-columns: repeat(4, 1fr); gap: 18px; }
     }
     @media (min-width: 900px) {
       #clinics .section-title, #cases .section-title { margin-bottom: 40px; }
@@ -256,7 +257,8 @@
       .clinic-main .tx { padding: 24px; }
       .clinic-main h3 { font-size: 1.5rem; }
       .clinic-main p { margin-top: 10px; font-size: 0.98rem; line-height: 1.6; }
-      .clinic-sub { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+      .clinic-sub { gap: 20px; }
+      .clinic-sub .ph { aspect-ratio: 16 / 9; }
       .clinic-sub h3 { margin-top: 12px; }
     }
   </style>
@@ -505,8 +507,6 @@
             <p>수면&nbsp;이갈이 ·&nbsp;낮&nbsp;이악물기<span class="sep"> · </span><br class="mbr" />맞춤&nbsp;장치</p>
           </div>
         </a></li>
-      </ul>
-      <ul class="clinic-sub">
         <li><a href="about.html#services">
           <span class="ph"><img src="images/cards/sv-ortho.jpg" alt="치아교정" width="800" height="534" loading="lazy" /></span>
           <div class="tx">
@@ -521,6 +521,8 @@
             <p>교합을 고려한 식립</p>
           </div>
         </a></li>
+      </ul>
+      <ul class="clinic-sub">
         <li><a href="about.html#services">
           <span class="ph"><img src="images/cards/gv-cavity.jpg" alt="충치 치료" width="800" height="534" loading="lazy" /></span>
           <div class="tx">
@@ -752,7 +754,7 @@
           if (userTouched) return; // 사용자가 만지면 자동 동작 중단
           if (!start) start = t;
           // 오른쪽(치료 후)에서 왼쪽(치료 전)으로, 계속 왕복
-          var angle = (t - start) / 2400 * Math.PI;
+          var angle = (t - start) / 1600 * Math.PI;
           pos = 50 + Math.cos(angle) * 38;
           render();
           requestAnimationFrame(step);
