@@ -259,11 +259,6 @@
       .clinic-sub { grid-template-columns: repeat(6, 1fr); gap: 16px; }
       .clinic-sub h3 { margin-top: 12px; }
     }
-    /* ===== 엑스레이 전후: 빛줄 훑기 → 전환 (2026-12-27) ===== */
-    .ba-scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; z-index: 3; pointer-events: none; visibility: hidden;
-      background: linear-gradient(180deg, rgba(150, 245, 230, 0) 0%, rgba(150, 245, 230, 0.3) 44%, rgba(240, 255, 252, 0.95) 50%, rgba(150, 245, 230, 0.3) 56%, rgba(150, 245, 230, 0) 100%); }
-    .ba-handle, .ba-label { transition: opacity 0.3s; }
-    .ba-handle.off, .ba-label.off { opacity: 0; }
   </style>
 </head>
 <body>
@@ -708,9 +703,6 @@
   <!-- 치료 전후 슬라이더 동작 -->
   <script>
   (function () {
-    var END_POS = 12;               // 재생이 끝났을 때 손잡이 자리(%)
-    var SCAN = 1400, HOLD = 500, SWIPE = 1800; // 단계별 시간(1000 = 1초)
-
     var section = document.getElementById('cases');
     var slider = document.getElementById('baSlider');
     if (!section || !slider) return;
@@ -718,92 +710,8 @@
     var afterImg = slider.querySelector('.ba-after');
     var wrap = document.getElementById('baBeforeWrap');
     var handle = document.getElementById('baHandle');
-    var labelBefore = slider.querySelector('.ba-label.before');
-    var labelAfter = slider.querySelector('.ba-label.after');
 
-    var scan, pos = 100;
-    function render() {
-      wrap.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
-      handle.style.left = pos + '%';
-      handle.classList.toggle('off', pos > 99);
-      // 이름표가 반대쪽 사진 위에 놓이면 숨긴다
-      var x = slider.clientWidth * pos / 100;
-      labelBefore.classList.toggle('off', x < labelBefore.offsetLeft + labelBefore.offsetWidth / 2);
-      labelAfter.classList.toggle('off', x > labelAfter.offsetLeft + labelAfter.offsetWidth / 2);
-    }
-    function setFromEvent(e) {
-      var rect = slider.getBoundingClientRect();
-      pos = Math.max(3, Math.min(97, (e.clientX - rect.left) / rect.width * 100));
-      render();
-    }
-    function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
-    function clamp(k) { return Math.max(0, Math.min(1, k)); }
-
-    function init() {
-      scan = document.createElement('div');
-      scan.className = 'ba-scan';
-      slider.appendChild(scan);
-
-      var taken = false; // 사용자가 만졌거나 재생이 끝남
-      function takeOver() {
-        if (taken) return;
-        taken = true;
-        scan.style.visibility = 'hidden';
-      }
-
-      // ----- 끌기 -----
-      var dragging = false, wait = null;
-      slider.addEventListener('pointerdown', function (e) {
-        // 손가락이 사진 위를 지나며 화면을 위아래로 넘기는 경우와 구분: 손잡이가 아니면 옆으로 움직일 때부터 끌기
-        if (e.pointerType === 'touch' && e.target !== handle) { wait = { x: e.clientX, y: e.clientY }; return; }
-        dragging = true; takeOver(); setFromEvent(e);
-      });
-      window.addEventListener('pointermove', function (e) {
-        if (wait && Math.abs(e.clientX - wait.x) > 4 && Math.abs(e.clientX - wait.x) > Math.abs(e.clientY - wait.y)) {
-          wait = null; dragging = true; takeOver();
-        }
-        if (dragging) setFromEvent(e);
-      });
-      window.addEventListener('pointerup', function (e) {
-        if (wait) { wait = null; takeOver(); setFromEvent(e); } // 톡 누르면 그 자리로
-        dragging = false;
-      });
-      window.addEventListener('pointercancel', function () { wait = null; dragging = false; });
-      window.addEventListener('resize', render);
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { taken = true; pos = END_POS; render(); return; }
-      render();
-
-      // ----- 화면에 60%쯤 들어오면 한 번만 재생 (낮은 화면에서는 화면의 60%를 채우면) -----
-      var steps = []; for (var i = 0; i <= 20; i++) steps.push(i / 20);
-      var observer = new IntersectionObserver(function (entries) {
-        var en = entries[entries.length - 1];
-        if (en.intersectionRatio < 0.6 && en.intersectionRect.height < window.innerHeight * 0.6) return;
-        observer.disconnect();
-        setTimeout(play, 350); // 구역이 떠오르는 효과가 가라앉은 뒤 시작
-      }, { threshold: steps });
-      observer.observe(slider);
-
-      function play() {
-        var t = 0, last = null;
-        function step(now) {
-          if (taken) return;
-          if (last !== null) t += Math.min(now - last, 60); // 화면이 잠깐 멈춰도 건너뛰지 않게
-          last = now;
-          var s = t / SCAN;
-          scan.style.visibility = s < 1 ? 'visible' : 'hidden';
-          scan.style.transform = 'translateY(' + (-100 + s * 433.4) + '%)'; // 빛줄 높이 30% 기준: 위 바깥 → 아래 바깥
-          var w = clamp((t - SCAN - HOLD) / SWIPE);
-          pos = 100 + (END_POS - 100) * ease(w);
-          render();
-          if (w >= 1) { taken = true; return; }
-          requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-    }
-
-    // 두 사진이 모두 있으면 시작, 없으면 구역을 숨김
+    // 두 사진이 모두 있으면 섹션을 표시
     function ready(img, cb) {
       if (img.complete) { cb(img.naturalWidth > 0); }
       else { img.onload = function () { cb(true); }; img.onerror = function () { cb(false); }; }
@@ -813,6 +721,45 @@
         if (ok1 && ok2) { init(); } else { section.hidden = true; }
       });
     });
+
+    var pos = 50, userTouched = false;
+    function render() {
+      wrap.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
+      handle.style.left = pos + '%';
+    }
+    function setFromEvent(e) {
+      var rect = slider.getBoundingClientRect();
+      var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      pos = Math.max(3, Math.min(97, x / rect.width * 100));
+      render();
+    }
+    function init() {
+      render();
+      var dragging = false;
+      slider.addEventListener('pointerdown', function (e) { dragging = true; userTouched = true; setFromEvent(e); });
+      window.addEventListener('pointermove', function (e) { if (dragging) setFromEvent(e); });
+      window.addEventListener('pointerup', function () { dragging = false; });
+
+      // 처음 화면에 나타나면 자동으로 좌우로 한 번 움직여 변화를 보여줌
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { observer.disconnect(); animate(); }
+      }, { threshold: 0.5 });
+      observer.observe(slider);
+
+      function animate() {
+        var start = null;
+        function step(t) {
+          if (userTouched) return; // 사용자가 만지면 자동 동작 중단
+          if (!start) start = t;
+          // 오른쪽(치료 후)에서 왼쪽(치료 전)으로, 계속 왕복
+          var angle = (t - start) / 2400 * Math.PI;
+          pos = 50 + Math.cos(angle) * 38;
+          render();
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
   })();
   </script>
 
